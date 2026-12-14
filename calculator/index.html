@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free TikTok Shop Profit Calculator | AurelBridge</title>
+<meta name="description" content="Free TikTok Shop profit calculator for the US, UK and EU. See your real profit per order after TikTok's fee, creator commission, ads, shipping, returns and VAT, plus your break-even price.">
+<meta property="og:title" content="Free TikTok Shop Profit Calculator | AurelBridge">
+<meta property="og:description" content="What do you really keep from a TikTok Shop sale? Find out in 30 seconds.">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.top{background:linear-gradient(180deg,var(--navy2),var(--navy));color:var(--white);padding:clamp(36px,5vw,64px) 0 clamp(28px,4vw,48px)}
+.top .kicker{color:var(--gold);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.top h1{font-size:clamp(30px,4.6vw,48px);margin-top:8px}
+.top p{max-width:64ch;color:#C9D1DE;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}.result{order:-1;position:static}}
+form{display:grid;gap:18px}
+fieldset{border:1px solid var(--line);background:var(--white);border-radius:14px;padding:16px 18px 18px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+legend{font-weight:600;padding:0 6px;color:var(--navy)}
+@media(max-width:520px){fieldset{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+label.full{grid-column:1/-1}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink)}.check input{width:22px;min-height:22px;accent-color:var(--navy)}
+.hint{font-size:13px;color:var(--soft);grid-column:1/-1;margin:-4px 0 0}
+
+.result{position:sticky;top:84px;background:var(--navy);color:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(11,31,58,.6)}
+.hero{background:var(--gold);color:var(--navy);padding:22px 24px 26px}
+.hero small{font-weight:600;font-size:15px}
+.big{font-size:clamp(52px,8vw,92px);font-weight:700;display:block;margin-top:4px;white-space:nowrap;line-height:1.05;letter-spacing:-1px}
+.hero .sub{font-weight:600;margin-top:6px}
+.hero.loss{background:var(--navy3);color:var(--white);border-bottom:6px solid var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12)}
+.stat{background:var(--navy);padding:16px 20px}
+.stat b{display:block;font-size:26px;line-height:1.15;font-weight:700}
+.stat b small{display:block;font-size:13px;font-weight:500;color:#AEB8C9}
+.stat span{font-size:13px;color:#AEB8C9}
+.split{padding:18px 20px 8px}.split h2{font-size:20px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bar{height:12px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#E8ECF2;border-radius:6px;transition:width .3s}
+.row.p .bar i{background:var(--gold)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{margin:6px 20px 20px;padding:14px 16px;border:1px solid rgba(212,175,55,.45);border-radius:12px;font-size:15px}
+@media(max-width:400px){.row{grid-template-columns:6.5em minmax(0,1fr) 4em}.stat b{font-size:22px}}
+
+.cta{background:var(--navy);color:var(--white)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta h2{font-size:clamp(26px,3.6vw,40px)}.cta h2 em{color:var(--gold);font-style:normal}
+.cta p{color:#C9D1DE;margin:12px 0 0;max-width:60ch}
+.cta ul{margin:14px 0 0;padding-left:20px;color:#E3E8F0}.cta li{margin:4px 0}
+@media(max-width:760px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+.notes{color:var(--soft);font-size:14px}.notes h2{font-size:22px;color:var(--ink);margin-bottom:8px}.notes li{margin:6px 0}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">AurelBridge</a>
+  <nav class="nav" aria-label="Main">
+    <a href="/#tools">Tools</a><a href="/#coming">Coming soon</a><a href="/#follow">Follow</a>
+    <a class="cta-mini" href="https://payhip.com/AurelBridge">Shop</a>
+  </nav>
+</div></header>
+
+<section class="top"><div class="wrap">
+  <div class="kicker">Free tool</div>
+  <h1>What do you really keep from a TikTok Shop sale?</h1>
+  <p>Enter one product. See your true profit per order after TikTok's fee, creator commission, ads, shipping, returns and VAT, plus the price and commission limits that keep you profitable.</p>
+</div></section>
+
+<main class="band" style="padding-top:32px"><div class="wrap grid">
+<form id="f" novalidate>
+  <fieldset><legend>Where you sell</legend>
+    <label class="full">Market
+      <select id="market">
+        <option value="US">United States</option><option value="UK">United Kingdom</option>
+        <option value="DE">Germany</option><option value="FR">France</option><option value="IT">Italy</option>
+        <option value="ES">Spain</option><option value="IE">Ireland</option>
+      </select></label>
+    <label>TikTok fee rate (%)<input id="rate" type="number" step="0.1" min="0" inputmode="decimal"></label>
+    <label>VAT rate (%)<input id="vat" type="number" step="0.1" min="0" inputmode="decimal"></label>
+    <p class="hint" id="rateNote"></p>
+    <label class="check full" id="shipWrap"><input id="selfship" type="checkbox"> I ship orders myself (UK £0.50 self-ship fee)</label>
+  </fieldset>
+
+  <fieldset><legend>Your product</legend>
+    <label><span>Selling price (<span class="cur"></span>)</span><input id="price" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <label>Your discount (%)<input id="disc" type="number" step="1" min="0" max="100" inputmode="decimal"></label>
+    <label>Product cost per unit<input id="cost" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <label>Shipping + packaging per order<input id="ship" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <p class="hint" id="vatHint"></p>
+  </fieldset>
+
+  <fieldset><legend>Creators, ads and returns</legend>
+    <label>Orders that come via creators (%)<input id="share" type="number" step="1" min="0" max="100" inputmode="decimal"></label>
+    <label>Creator commission (%)<input id="comm" type="number" step="0.5" min="0" max="100" inputmode="decimal"></label>
+    <label>Ad cost per order<input id="ads" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <label>Return rate (%)<input id="ret" type="number" step="0.5" min="0" max="100" inputmode="decimal"></label>
+    <label>Return shipping you pay<input id="rship" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <label>Returns you can resell (%)<input id="resell" type="number" step="5" min="0" max="100" inputmode="decimal"></label>
+    <label>Refund admin fee (% of TikTok fee)<input id="admin" type="number" step="1" min="0" inputmode="decimal"></label>
+    <label>Your target margin (%)<input id="target" type="number" step="1" min="0" max="90" inputmode="decimal"></label>
+  </fieldset>
+  <p class="hint" style="margin:0">Sample numbers are filled in to start. Your entries stay in this browser only; nothing is sent anywhere.</p>
+</form>
+
+<aside class="result" aria-live="polite">
+  <div class="hero" id="hero"><small>Your profit per order, after everything</small>
+    <span class="big" id="profit">—</span><div class="sub" id="margin">—</div></div>
+  <div class="stats">
+    <div class="stat"><span>Break-even price</span><b id="be">—</b></div>
+    <div class="stat"><span>Price for your target margin</span><b id="tp">—</b></div>
+    <div class="stat"><span>Highest creator commission that still hits your target</span><b id="cmax">—</b></div>
+    <div class="stat"><span>Most you can spend on ads per order (break-even)</span><b id="amax">—</b></div>
+  </div>
+  <div class="split"><h2>Where each sale's money goes</h2><div id="rows"></div></div>
+  <p class="verdict" id="verdict">—</p>
+</aside>
+</div></main>
+
+<section class="band cta"><div class="wrap">
+  <div><h2>Want this for every product, <em>plus your real payouts?</em></h2>
+    <p>AurelBridge True-Profit OS: TikTok Shop Edition is the full Excel system for sellers in the US, UK and EU.</p>
+    <ul><li>Payout Match: paste your TikTok statement and see why your payout is lower than your sales</li>
+      <li>Every product, live session and campaign in one place</li><li>Dated fee tables, checked every month, with free updates for 12 months</li></ul></div>
+  <div><a class="btn btn-gold" href="https://payhip.com/b/3F1Im">Get True-Profit OS</a>
+    <p style="font-size:14px">Once-off price. No monthly fees, no per-order charges.</p></div>
+</div></section>
+
+<section class="band notes"><div class="wrap">
+  <h2>How this works, and its limits</h2>
+  <ul>
+    <li>Fee rates were last checked on 9 December 2026. US: 6% referral fee on most categories, as in TikTok's official table dated 1 December 2026 (some seller sources report 8% since 4 August 2026, so check your Seller Center). UK: 9% plus a £0.50 self-ship fee. EU (Germany, France, Italy, Spain, Ireland): 9% since 8 January 2026. Sources: <a href="https://multilogin.com/blog/tiktok-shop-fees/">US fees</a>, <a href="https://www.webgility.com/blog/tiktok-shop-seller-fees-margin-calculator">UK fees</a>, <a href="https://channelx.world/2025/12/tiktok-shop-fees-to-rise-to-9-in-europe/">EU fees</a>.</li>
+    <li>In the US the refund admin fee is 20% of the TikTok fee, capped at $5 per item, and sellers pay return shipping. For items of $10 or less, TikTok may refund without a return, so this calculator treats those as lost stock with no return shipping.</li>
+    <li>For the UK and EU, TikTok's fee and the creator commission are worked out on what the customer pays, including VAT, as TikTok's UK fee page describes. Check your own statement.</li>
+    <li>Returns are averaged in: on a returned order you lose the shipping, the ad cost and any stock you can't resell, while creator commission is clawed back.</li>
+    <li>These are estimates to help you plan, not financial or tax advice. AurelBridge is independent and not affiliated with TikTok.</li>
+  </ul>
+</div></section>
+
+<footer class="site-foot"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">AurelBridge</a>
+      <p style="margin:10px 0 0;max-width:40ch">Smart digital tools for work, school and life.</p></div>
+    <div><h3>Tools</h3><ul><li><a href="https://payhip.com/AurelBridge">Shop all tools</a></li><li><a href="/calculator">Free profit calculator</a></li><li><a href="https://payhip.com/b/ow3LO">Free 10-Minute Profit Check</a></li></ul></div>
+    <div><h3>Follow</h3><ul><li><a href="https://www.tiktok.com/@aurelbridgehq">TikTok</a></li><li><a href="https://www.instagram.com/aurelbridgehq">Instagram</a></li><li><a href="https://www.youtube.com/@AurelBridgeHQ">YouTube</a></li><li><a href="mailto:aurelbridgehq@gmail.com">aurelbridgehq@gmail.com</a></li></ul></div>
+  </div>
+  <p class="small">© <span class="yr">2026</span> AurelBridge. Made in South Africa. AurelBridge is independent and not affiliated with TikTok, Instagram or YouTube.</p>
+</div></footer>
+
+<script>
+{
+const M={US:{n:'United States',c:'$',r:6,v:0,admin:20,inc:false,note:'US: 6% on most categories (5% for select jewellery and pre-owned). Some sellers report 8% since 4 Aug 2026; check your Seller Center.'},
+UK:{c:'£',r:9,v:20,admin:0,inc:true,note:'UK: 9% commission. Tick below if you ship orders yourself.'},
+DE:{c:'€',r:9,v:19,admin:0,inc:true,note:'EU: 9% since 8 Jan 2026.'},FR:{c:'€',r:9,v:20,admin:0,inc:true,note:'EU: 9% since 8 Jan 2026.'},
+IT:{c:'€',r:9,v:22,admin:0,inc:true,note:'EU: 9% since 8 Jan 2026.'},ES:{c:'€',r:9,v:21,admin:0,inc:true,note:'EU: 9% since 8 Jan 2026.'},
+IE:{c:'€',r:9,v:23,admin:0,inc:true,note:'EU: 9% since 8 Jan 2026.'}};
+const D={market:'US',price:24.99,disc:10,cost:6.5,ship:4.2,share:60,comm:15,ads:2.5,ret:8,rship:5,resell:50,target:20};
+const ids=['market','rate','vat','selfship','price','disc','cost','ship','share','comm','ads','ret','rship','resell','admin','target'];
+const $=id=>document.getElementById(id);
+let saved={};try{saved=JSON.parse(localStorage.getItem('ab-tsc-v1')||'{}')}catch(e){}
+function applyMarket(m,keep){const x=M[m];if(!keep){$('rate').value=x.r;$('vat').value=x.v;$('admin').value=x.admin}
+  $('rateNote').textContent=x.note;$('shipWrap').style.display=m==='UK'?'flex':'none';
+  document.querySelectorAll('.cur').forEach(e=>e.textContent=x.c);
+  $('vatHint').textContent=x.inc?'Enter the price the customer sees, including VAT.':'Enter the price before sales tax (TikTok collects US sales tax).'}
+ids.forEach(k=>{const el=$(k);const v=saved[k]!==undefined?saved[k]:D[k];if(v===undefined)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v});
+applyMarket($('market').value,saved.rate!==undefined);
+const num=k=>{const v=parseFloat($(k).value);return isFinite(v)?v:0};
+function model(P,o){const m=$('market').value,x=M[m];const r=o.r/100,v=x.inc?o.vat/100:0;
+  const C=P*(1-o.disc/100),N=C/(1+v),B=x.inc?C:N;
+  const fee=r*B,fixed=(m==='UK'&&o.self)?0.5:0;
+  let adm=o.admin/100*fee;if(m==='US')adm=Math.min(adm,5);
+  const q=o.ret/100,k=o.resell/100;let rs=o.rship,kk=k,returnless=false;
+  if(m==='US'&&C<=10){rs=0;kk=0;returnless=true}
+  const cr=o.share/100*o.comm/100*C;
+  const parts={vat:(1-q)*(C-N),fees:(1-q)*fee+fixed+q*adm,creator:(1-q)*cr,ads:o.ads,product:o.cost*((1-q)+q*(1-kk)),ship:o.ship,returns:q*rs};
+  const kept=(1-q)*C;let costs=0;for(const p in parts)costs+=parts[p];
+  return{C,N,q,kept,parts,profit:kept-costs,returnless}}
+function opts(){return{r:num('rate'),vat:num('vat'),disc:num('disc'),cost:num('cost'),ship:num('ship'),share:num('share'),comm:num('comm'),ads:num('ads'),ret:num('ret'),rship:num('rship'),resell:num('resell'),admin:num('admin'),self:$('selfship').checked}}
+function solve(fn){let lo=0,hi=Math.max(50,num('cost')*20+num('ship')*20+num('ads')*20+100);if(fn(hi)<0)return null;
+  for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(fn(mid)>=0)hi=mid;else lo=mid}return hi}
+function render(){const m=$('market').value,cur=M[m].c,o=opts(),P=num('price'),t=num('target')/100;
+  const money=v=>(v<0?'−':'')+cur+Math.abs(v).toFixed(2);
+  const res=model(P,o);const margin=res.N>0?res.profit/((1-res.q)*res.N||1):0;
+  $('profit').textContent=P>0?money(res.profit):'—';
+  $('margin').textContent=P>0?`${(margin*100).toFixed(1)}% margin on net sales`:'Enter a selling price';
+  $('hero').classList.toggle('loss',res.profit<0);
+  const be=solve(p=>model(p,o).profit);$('be').textContent=be==null?'—':money(be);
+  const tp=solve(p=>{const r2=model(p,o);return r2.profit-t*(1-r2.q)*r2.N});$('tp').textContent=tp==null?'—':money(tp);
+  const o0={...o,comm:0},p0=model(P,o0),per=(1-res.q)*(o.share/100)*res.C;
+  if(o.share<=0)$('cmax').textContent='No creator sales';
+  else{const c=(p0.profit-t*(1-res.q)*res.N)/per*100;$('cmax').textContent=c<=0?'0% (cut costs first)':Math.min(c,100).toFixed(1)+'%'}
+  const pa=model(P,{...o,ads:0}).profit;if(pa<=0)$('amax').textContent=money(0);else $('amax').innerHTML=money(pa)+`<small>Break-even ROAS ${(res.C/pa).toFixed(1)}×</small>`;
+  const L=[['Product cost','product'],['TikTok fees','fees'],['Creators','creator'],['Ads','ads'],['Shipping','ship'],['Returns','returns'],['VAT','vat']];
+  const base=res.kept||1;let h=L.filter(([,k])=>M[m].inc||k!=='vat').map(([n,k])=>{const v=res.parts[k],w=Math.max(0,Math.min(100,v/base*100));
+    return`<div class="row"><span>${n}</span><div class="bar"><i style="width:${w}%"></i></div><b>${money(v)}</b></div>`}).join('');
+  const pw=Math.max(0,Math.min(100,res.profit/base*100));
+  h+=`<div class="row p"><span>${res.profit<0?'Loss':'Your profit'}</span><div class="bar"><i style="width:${pw}%"></i></div><b>${money(res.profit)}</b></div>`;
+  $('rows').innerHTML=h;
+  const biggest=L.map(([n,k])=>[n,res.parts[k]]).sort((a,b)=>b[1]-a[1])[0];
+  let v;if(!(P>0))v='Enter your selling price to see your result.';
+  else if(res.profit<0)v=`You lose ${money(-res.profit)} on an average order. ${be?`Raise the price to at least ${money(be)}, or `:''}cut your biggest cost: ${biggest[0].toLowerCase()} (${money(biggest[1])}).`;
+  else if(margin<t)v=`Profitable but below your ${(t*100).toFixed(0)}% target. A price of ${tp?money(tp):'—'} gets you there. Your biggest cost is ${biggest[0].toLowerCase()}.`;
+  else v=`Healthy. You keep ${money(res.profit)} per order. Your biggest cost is ${biggest[0].toLowerCase()} (${money(biggest[1])}).`;
+  if(res.returnless)v+=' Items of $10 or less may be refunded without a return, so returns count as lost stock.';
+  $('verdict').textContent=v;
+  try{const s={};ids.forEach(k=>{const el=$(k);s[k]=el.type==='checkbox'?el.checked:el.value});localStorage.setItem('ab-tsc-v1',JSON.stringify(s))}catch(e){}}
+$('market').addEventListener('change',()=>{applyMarket($('market').value,false);render()});
+$('f').addEventListener('input',e=>{if(e.target.id!=='market')render()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+render();
+}
+</script>
+</body>
+</html>

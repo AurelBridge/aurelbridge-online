@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AurelBridge | Smart digital tools for work, school and life</title>
+<meta name="description" content="AurelBridge makes smart digital tools for work, school and life: profit calculators, planners, timetables, templates and guides that save you time and help you make better decisions.">
+<meta property="og:title" content="AurelBridge">
+<meta property="og:description" content="Smart digital tools for work, school and life.">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(212,175,55,.18),transparent 60%),linear-gradient(180deg,var(--navy2),var(--navy));color:var(--white);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(56px,8vw,110px)}
+.hero h1{font-size:clamp(36px,5.6vw,64px);letter-spacing:-.5px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#C9D1DE;font-size:clamp(16px,1.6vw,19px);max-width:52ch;margin:18px 0 0}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .mark{justify-self:center;width:min(300px,70%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+.road{position:absolute;inset:auto 0 0 0;height:120px;pointer-events:none;opacity:.12}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .mark{display:none}}
+
+.sec-head{max-width:640px;margin-bottom:32px}
+.sec-head .kicker{color:#9A7B17;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);margin-top:6px}
+.sec-head p{color:var(--soft);margin:10px 0 0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(11,31,58,.5)}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:#6E5810}
+.tag.free{background:#DFF1E7;color:var(--good)}
+.card h3{font-size:20px}
+.card p{color:var(--soft);margin:0;flex:1}
+.card a.go{margin-top:6px;font-weight:600;text-decoration:none;color:var(--navy);display:inline-flex;gap:6px;align-items:center}
+.card a.go::after{content:"→";color:#9A7B17;transition:transform .2s}
+.card a.go:hover::after{transform:translateX(3px)}
+
+.soon{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.soon .cards .card{background:var(--paper)}
+.soon .tag{background:var(--navy);color:var(--gold)}
+
+.follow .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.socials{display:grid;gap:12px}
+.social{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:var(--white);border-radius:14px;padding:16px 20px;text-decoration:none;font-weight:600}
+.social span{color:#AEB8C9;font-weight:400;font-size:14px}
+.social:hover{background:var(--navy3)}
+@media(max-width:760px){.follow .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">AurelBridge</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#tools">Tools</a><a href="#coming">Coming soon</a><a href="#follow">Follow</a>
+    <a class="cta-mini" href="https://payhip.com/AurelBridge">Shop</a>
+  </nav>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Smart digital tools for <em>work, school and life.</em></h1>
+      <p>Planners, timetables, profit calculators, templates and guides that save you time and help you make better decisions. Simple to use, made to solve real problems.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://payhip.com/AurelBridge">Shop AurelBridge tools</a>
+        <a class="btn btn-ghost" href="/calculator">Try the free profit calculator</a>
+      </div>
+    </div>
+    <img class="mark" src="/assets/logo.svg" alt="AurelBridge gold A logo" width="300" height="300">
+  </div>
+  <svg class="road" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#D4AF37" stroke-width="3"><path d="M0 120 L600 20 L1200 120"/><path d="M0 100 L600 0 L1200 100"/><path d="M0 80 L600 -20 L1200 80"/></g></svg>
+</section>
+
+<section class="band" id="tools"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Available now</div><h2>Tools you can use today</h2>
+    <p>Start free, then upgrade when you're ready. One-off prices, no subscriptions.</p></div>
+  <div class="cards">
+    <article class="card"><span class="tag free">Free</span><h3>TikTok Shop Profit Calculator</h3>
+      <p>See what you really keep from a sale after TikTok's fee, creators, ads, shipping and returns. US, UK and EU.</p>
+      <a class="go" href="/calculator">Open the calculator</a></article>
+    <article class="card"><span class="tag free">Free</span><h3>The 10-Minute Profit Check</h3>
+      <p>A quick guide to find out whether your prices actually pay you, for nail techs and small service businesses.</p>
+      <a class="go" href="https://payhip.com/b/ow3LO">Get it free</a></article>
+    <article class="card"><span class="tag">Excel workbook</span><h3>True-Profit OS: TikTok Shop Edition</h3>
+      <p>Real profit on every product, Payout Match, cash calendar, campaign planner and monthly-checked fee tables.</p>
+      <a class="go" href="https://payhip.com/b/3F1Im">See the TikTok Shop Edition</a></article>
+    <article class="card"><span class="tag">Members' portal</span><h3>True-Profit OS: Nail &amp; Beauty Tech</h3>
+      <p>Price every service properly, know your hourly rate and see your real monthly profit.</p>
+      <a class="go" href="https://payhip.com/b/JfBGT">See the Nail &amp; Beauty edition</a></article>
+  </div>
+</div></section>
+
+<section class="band soon" id="coming"><div class="wrap">
+  <div class="sec-head"><div class="kicker">On the way</div><h2>Coming soon</h2>
+    <p>AurelBridge is growing. Follow along to be first to hear when these launch.</p></div>
+  <div class="cards">
+    <article class="card"><span class="tag">School</span><h3>School timetables</h3><p>Ready-to-use timetables for teachers, parents and students. Fill in once, print or share.</p></article>
+    <article class="card"><span class="tag">Planning</span><h3>Planners</h3><p>Study, work and life planners that keep your week on track without the clutter.</p></article>
+    <article class="card"><span class="tag">Reading</span><h3>Books and guides</h3><p>Practical, plain-English guides and books on money, business and getting things done.</p></article>
+  </div>
+</div></section>
+
+<section class="band follow" id="follow"><div class="wrap">
+  <div class="sec-head" style="margin:0"><div class="kicker">Follow AurelBridge</div><h2>New tips every weekday</h2>
+    <p>Short videos on pricing, profit and smart tools, plus first looks at new products.</p></div>
+  <div class="socials">
+    <a class="social" href="https://www.tiktok.com/@aurelbridgehq">TikTok <span>@aurelbridgehq</span></a>
+    <a class="social" href="https://www.instagram.com/aurelbridgehq">Instagram <span>@aurelbridgehq</span></a>
+    <a class="social" href="https://www.youtube.com/@AurelBridgeHQ">YouTube <span>@AurelBridgeHQ</span></a>
+  </div>
+</div></section>
+
+<footer class="site-foot"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">AurelBridge</a>
+      <p style="margin:10px 0 0;max-width:40ch">Smart digital tools for work, school and life.</p></div>
+    <div><h3>Tools</h3><ul><li><a href="https://payhip.com/AurelBridge">Shop all tools</a></li><li><a href="/calculator">Free profit calculator</a></li><li><a href="https://payhip.com/b/ow3LO">Free 10-Minute Profit Check</a></li></ul></div>
+    <div><h3>Follow</h3><ul><li><a href="https://www.tiktok.com/@aurelbridgehq">TikTok</a></li><li><a href="https://www.instagram.com/aurelbridgehq">Instagram</a></li><li><a href="https://www.youtube.com/@AurelBridgeHQ">YouTube</a></li><li><a href="mailto:aurelbridgehq@gmail.com">aurelbridgehq@gmail.com</a></li></ul></div>
+  </div>
+  <p class="small">© <span class="yr">2026</span> AurelBridge. Made in South Africa. AurelBridge is independent and not affiliated with TikTok, Instagram or YouTube.</p>
+</div></footer>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
+</body>
+</html>
