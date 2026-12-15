@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>AurelBridge · Etsy connection</title>
+<style>body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0B1F3A;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.box{max-width:640px;padding:40px;text-align:center}h1{color:#D4AF37;font-size:26px}
+code{display:block;background:#fff;color:#0B1F3A;padding:16px;border-radius:10px;word-break:break-all;font-size:15px;margin:18px 0;text-align:left}
+button{background:#D4AF37;color:#0B1F3A;border:0;border-radius:10px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer}p{color:#C9D3E3;line-height:1.5}</style></head>
+<body><div class="box"><h1>Etsy connected: one last step</h1>
+<p id="msg">Copy the code below and paste it into the AurelBridge uploader window on your computer.</p>
+<code id="code">…</code><button id="copy">Copy code</button>
+<p style="font-size:13px;margin-top:26px">This page only shows the code from your address bar. Nothing is sent or saved anywhere.</p></div>
+<script>
+const q=new URLSearchParams(location.search);const c=q.get('code'),s=q.get('state'),e=q.get('error');
+const el=document.getElementById('code');
+if(e){document.getElementById('msg').textContent='Etsy said: '+e+' ('+(q.get('error_description')||'')+'). Close this page and try again.';el.style.display='none';document.getElementById('copy').style.display='none';}
+else{el.textContent=(c||'(no code found)')+(s?'|'+s:'');}
+document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(el.textContent);document.getElementById('copy').textContent='Copied ✓';};
+</script></body></html>
